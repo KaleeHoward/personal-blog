@@ -8,7 +8,7 @@ router.get('/new', (req, res) => {
 
 router.get('/edit/:id', async (req, res) => {
     const article = await Article.findById(req.params.id)
-    res.render('articles/edit', { article: new Article() })
+    res.render('articles/edit', { article: article })
 })
 
 router.get('/:slug', async (req, res) => {
@@ -23,7 +23,7 @@ router.post('/', async (req, res, next) => {
     next()
 }, saveArticleAndRedirect('new'))
 
-/* router.put('/:id', async (req, res, next) => {
+router.put('/:id', async (req, res, next) => {
     req.article = await Article.findById(req.params.id)
     next()
 }, saveArticleAndRedirect('edit'))
@@ -31,7 +31,7 @@ router.post('/', async (req, res, next) => {
 router.delete('/:id', async (req, res) => {
     await Article.findByIdAndDelete(req.params.id)
     res.redirect('/')
-}) */
+})
 
 function saveArticleAndRedirect(path) {
     return async (req, res) => {
